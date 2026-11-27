@@ -1,207 +1,669 @@
-# 🎓 Predicting Course Completion for Vidya Vigyan
 
-*A Data-Driven Approach to Student Success Using Statistical and Machine Learning Models*
+<div align="center">
 
-[![View on Kaggle](https://img.shields.io/badge/Kaggle-Notebook-blue)](https://www.kaggle.com/code/subhashreekedia/notebookc6cfa13a52)
+# EdTech — Course Completion Prediction
 
----
+### Predictive Analytics for Student Success
 
-## 📘 Table of Contents
+A machine learning and statistical analysis case study exploring
+student engagement, academic performance and online course completion
+through explainable predictive modeling.
 
-- [Introduction](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-introduction)
-- [Project Description](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-project-description)
-- [Objective](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-objective)
-- [Dataset Description](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-dataset-description)
-- [Exploratory Data Analysis (EDA)](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-exploratory-data-analysis-eda)
-- [Statistical Analyses](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-statistical-analyses)
-- [Feature Engineering](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-feature-selection--transformation)
-- [Threshold-Based Binarization](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#%EF%B8%8F-threshold-based-binarization)
-- [Feature Selection & Transformation](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-feature-selection--transformation)
-- [Model Training](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-model-training)
-- [Ensemble Models](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-ensemble-models)
-- [Evaluation](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-evaluation)
-- [Key Insights](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-key-insights)
-- [Recommendations](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-recommendations)
-- [Tools and Libraries](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-tools-and-libraries)
-- [Appendix](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan?tab=readme-ov-file#-appendix)
-- [Authors](#authors)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-FF6600?style=for-the-badge)
+![Explainable AI](https://img.shields.io/badge/Explainable_AI-8B5CF6?style=for-the-badge)
+![Data Science](https://img.shields.io/badge/Data_Science-059669?style=for-the-badge)
 
----
+**Predictive Modeling · Statistical Inference · Explainable ML ·
+Ensemble Learning**
 
-## 📌 Introduction
+[Overview](#overview) •
+[Architecture](#machine-learning-pipeline) •
+[Methodology](#statistical-analysis) •
+[Results](#reported-model-performance) •
+[Getting Started](#getting-started)
 
-This project explores a predictive modeling pipeline for identifying students likely to complete online courses on the Vidya Vigyan platform. The solution leverages a blend of statistical inference, feature engineering, and advanced machine learning models.
+</div>
 
 ---
 
-## 📂 Project Description
+## Overview
 
-Built as part of the **Vista 2024 – Data Beyond Boundaries** competition, this solution helps understand learner behavior and suggests interventions to improve course completion rates using explainable data-driven methods.
+Online learning platforms face a significant challenge:
+students frequently enroll in courses but fail to complete them.
 
----
+Understanding the factors associated with course completion can
+help educational platforms identify learners who may benefit
+from additional guidance and personalized support.
 
-## 🎯 Objective
+This case study explores the application of statistical inference,
+feature engineering, explainable machine learning and ensemble
+classification to predict course completion on the Vidya Vigyan
+educational platform.
 
-To predict whether a student will complete a course based on their engagement and performance metrics, and to recommend personalized strategies to improve learning outcomes.
+The original project was developed for the Vista 2024 —
+Data Beyond Boundaries competition.
 
----
-
-## 📊 Dataset Description
-
-The dataset includes learner activity features like:
-- `EngagementHours`
-- `ContentConsumed`
-- `AssessmentsTaken`
-- `PerformanceMetric`
-- `ProgressPercentage`
-- `AccessMode`
-- `LearningPathwayType`
-
----
-
-## 🔍 Exploratory Data Analysis (EDA)
-
-- Statistical summaries and distribution plots
-- Joint plots and contour plots
-- Histogram stack plots
-- Correlation matrix
-- Survival analysis to evaluate engagement patterns
-- Conditional probability heatmap
-- ANOVA to assess feature group variability
+Rather than relying on a single classification algorithm, the
+methodology combines exploratory analysis with multiple predictive
+models to investigate both prediction performance and the
+relationships between learner behaviour and academic outcomes.
 
 ---
 
-## 📈 Statistical Analyses
+## Problem Statement
 
-- **ANOVA**: Revealed key differences in features between completing and non-completing learners.
-- **Survival Analysis**: Completion probability increases significantly with engagement time above 20 hours.
-- **Eta Squared (η²)**: Used to measure effect size and relevance of features.
+Given historical learner engagement, assessment performance
+and course progress, predict whether a student is likely
+to complete an online course.
 
----
+The task is formulated as a binary classification problem.
 
-## 🧪 Feature Engineering
+| Class | Interpretation |
+| :--- | :--- |
+| 0 | Course not completed |
+| 1 | Course completed |
 
-Generated insightful composite features:
-- `InvolvementMetric = ContentConsumed × AssessmentsTaken`
-- `ExamProficiencyIndex = AssessmentsTaken × PerformanceMetric`
-- `AcademicAchievementFactor = PerformanceMetric × ProgressPercentage`
-- `StudyDedicationIndex = ProgressPercentage × EngagementHours`
-- `EngagementIndex = AssessmentsTaken × ProgressPercentage`
-
-Techniques used:
-- Feature interactions
-- Square root, square, and cube transformations
-- Relevance checks using correlation matrix and η²
+The broader objective is to translate predictive insights into
+actionable recommendations that could support student retention
+and improve learning outcomes.
 
 ---
 
-## ⚙️ Threshold-Based Binarization
+## Key Highlights
 
-To simplify and enhance model interpretability, we used **Partial Dependence Plots (PDPs)** to identify optimal thresholds for key features. These thresholds were then used to convert continuous features into **binary variables** (e.g., "high engagement" vs. "low engagement").
+| Component | Methodology |
+| :--- | :--- |
+| Statistical inference | ANOVA, Eta Squared |
+| Time-based analysis | Survival Analysis |
+| Feature engineering | Interaction and polynomial features |
+| Explainable ML | Partial Dependence Plots |
+| Feature transformation | Threshold-based binarization |
+| Probabilistic modeling | Bernoulli Naive Bayes |
+| Tree-based learning | Decision Tree, Random Forest, XGBoost |
+| Ensemble learning | Voting, Stacking and Bagging |
+| Final model | Stacking with Logistic Regression meta-model |
+| Reported accuracy | Approximately 96% |
+| Reported F1 score | 0.95 |
 
-This binary feature set was used to train a **Bernoulli Naive Bayes model**, which surprisingly yielded **very strong performance** due to the simplified yet meaningful feature space.
-
----
-
-## 🧹 Feature Selection & Transformation
-
-- Dropped non-informative features like `AccessMode`
-- Removed multicollinear composite features
-- Applied feature scaling and binarization based on PDPs
-
----
-
-## 🤖 Model Training
-
-Baseline Models:
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- XGBoost
-- SVM
-- Gaussian Naive Bayes (low performance due to non-normal data)
-- Artificial Neural Network
-
-Binary Data Model:
-- **Bernoulli Naive Bayes** using thresholded features
+The numerical results above are reported by the original project
+documentation and have not been independently reproduced here.
 
 ---
 
-## 🧠 Ensemble Models
+## Machine Learning Pipeline
 
-To further optimize performance, we used:
-- **Voting Classifier**
-- **Stacking Classifier** with Logistic Regression as meta-model (✅ Final Model)
-- **Bagging** with XGBoost
+```mermaid
+flowchart TD
+    A[Learner Engagement Dataset] --> B[Exploratory Data Analysis]
+    B --> C[Statistical Analysis]
+    C --> D[Feature Engineering]
+    D --> E[Feature Selection]
+    E --> F[Partial Dependence Analysis]
+    F --> G[Threshold-Based Binarization]
+    E --> H[Baseline ML Models]
+    G --> I[Bernoulli Naive Bayes]
+    H --> J[Ensemble Learning]
+    J --> K[Voting]
+    J --> L[Stacking]
+    J --> M[Bagging]
+    I --> N[Model Evaluation]
+    K --> N
+    L --> N
+    M --> N
+    N --> O[Course Completion Predictions]
+    O --> P[Student Support Insights]
+```
 
-Final accuracy from the Stacking Classifier: **~96%**
-
----
-
-## 📏 Evaluation
-
-- **Accuracy** = 0.96
-- **F1 Score** = 0.95
-- ROC-AUC (tested but did not provide extra insights)
-
----
-
-## 💡 Key Insights
-
-- Course success correlates highly with:
-  - Engagement Hours > 35
-  - Content Consumed between 7–10 units
-  - Assessments Taken > 4
-  - Performance Metric > 75%
-- No significant impact of `AccessMode` or `LearningPathwayType`
-- Some students spend 80–90 hours but still drop off, highlighting the need for **motivational triggers**
+The workflow combines descriptive analysis, statistical reasoning,
+predictive modeling and interpretation.
 
 ---
 
-## 🚀 Recommendations
+## Dataset Description
 
-- **Gamification**:
-  - Milestone-based rewards after 50% course completion
-  - Performance-based leaderboards
-  - Threshold-based gaming incentives using PDPs
+The dataset contains learner behaviour and academic performance
+attributes associated with online course participation.
 
-- **UX/UI Enhancements**:
-  - More interactive platform (web + mobile)
-  - Community chat or feedback module
+| Feature | Description |
+| :--- | :--- |
+| EngagementHours | Time spent engaging with learning materials |
+| ContentConsumed | Amount of educational content consumed |
+| AssessmentsTaken | Number of assessments attempted |
+| PerformanceMetric | Learner performance indicator |
+| ProgressPercentage | Recorded course progress |
+| AccessMode | Method of accessing the platform |
+| LearningPathwayType | Type of learning pathway |
 
-- **Personalized Support**:
-  - Use model insights to nudge low-engagement users
-  - Send motivational emails based on behavioral clusters
+The target variable represents course completion.
+
+### Data Privacy
+
+The original dataset is excluded from this repository because
+redistribution permissions have not been independently verified.
+
+Authorized users must obtain the dataset separately.
+
+Student-level information should not be publicly redistributed
+without appropriate permission and privacy safeguards.
+
+---
+
+## Exploratory Data Analysis
+
+Exploratory Data Analysis investigates the structure,
+distribution and relationships within the dataset.
+
+The original methodology includes:
+
+- Descriptive statistical summaries.
+- Feature distribution analysis.
+- Joint and contour plots.
+- Stacked histograms.
+- Correlation matrix visualization.
+- Conditional probability heatmaps.
+- Comparisons between course completion groups.
+
+The purpose of EDA is to identify potentially informative
+variables, nonlinear relationships and redundant features
+before model development.
 
 ---
 
-## 🛠 Tools and Libraries
+## Statistical Analysis
 
-- **Python**
-  - `numpy`, `pandas`, `matplotlib`, `seaborn`, `scikit-learn`, `xgboost`
-- **EDA & Visuals**
-  - Joint plots, correlation matrix, contour plots
-- **ML Techniques**
-  - PDPs, eta squared, stacking, bagging, voting
+### 1. Analysis of Variance — ANOVA
+
+ANOVA evaluates whether differences between group means
+are statistically meaningful.
+
+In this case study, it is used to investigate differences
+in learner attributes across course completion groups.
+
+The F-statistic is defined as:
+
+$$
+F = \frac{MS_{\mathrm{between}}}
+{MS_{\mathrm{within}}}
+$$
+
+Where:
+
+- MS between represents variation between groups.
+- MS within represents variation within groups.
+
+A larger F-statistic may indicate stronger differences
+between the group means, subject to statistical assumptions.
+
+### 2. Eta Squared — Effect Size
+
+Statistical significance alone does not establish the
+practical importance of a feature.
+
+Eta squared measures the proportion of total variation
+associated with group membership.
+
+$$
+\eta^2 =
+\frac{SS_{\mathrm{between}}}
+{SS_{\mathrm{total}}}
+$$
+
+The original methodology uses effect-size analysis to
+support feature relevance assessment.
+
+### 3. Survival Analysis
+
+Survival analysis examines the relationship between
+engagement duration and course completion behaviour.
+
+The survival function is commonly represented as:
+
+$$
+S(t) = P(T > t)
+$$
+
+The original analysis investigates engagement-time patterns
+and their association with course completion.
+
+Any interpretation depends on the definition of the event,
+observation window and treatment of censored observations.
 
 ---
 
-## 📎 Appendix
+## Feature Engineering
 
-### Acronyms
-- **EDA**: Exploratory Data Analysis  
-- **ANOVA**: Analysis of Variance  
-- **PDP**: Partial Dependence Plot  
-- **SVM**: Support Vector Machine  
-- **XGBoost**: Extreme Gradient Boosting  
-- **η² (Eta Squared)**: Measure of feature effect size  
+Feature engineering transforms individual learner attributes
+into composite variables that may capture interactions between
+engagement and academic performance.
 
-### Methodologies
-- **Interaction Features**
-- **Square Root / Squaring / Cubing**
-- **Binary Conversion from PDP Thresholds**
-- **Ensemble Learning Techniques**
+| Engineered Feature | Definition |
+| :--- | :--- |
+| InvolvementMetric | ContentConsumed × AssessmentsTaken |
+| ExamProficiencyIndex | AssessmentsTaken × PerformanceMetric |
+| AcademicAchievementFactor | PerformanceMetric × ProgressPercentage |
+| StudyDedicationIndex | ProgressPercentage × EngagementHours |
+| EngagementIndex | AssessmentsTaken × ProgressPercentage |
 
-🔗 [View Kaggle Notebook](https://www.kaggle.com/code/subhashreekedia/notebookc6cfa13a52)
+Additional transformations explored include:
+
+- Square root transformations.
+- Squared features.
+- Cubic features.
+- Feature scaling.
+- Interaction terms.
+- Correlation-based feature selection.
+
+These transformations aim to represent relationships that may
+not be captured by individual variables alone.
 
 ---
+
+## Explainable Machine Learning
+
+### Partial Dependence Plots
+
+Partial Dependence Plots, or PDPs, estimate how a trained
+model's predictions change as a particular feature varies,
+averaging over the remaining features.
+
+For a selected feature subset:
+
+$$
+PD(x_s) =
+\frac{1}{n}
+\sum_{i=1}^{n}
+f(x_s,x_c^{(i)})
+$$
+
+PDPs provide insight into the behaviour of a predictive model
+and can help identify ranges where predicted outcomes change.
+
+### Threshold-Based Binarization
+
+The original approach uses PDP-derived thresholds to convert
+continuous features into binary representations.
+
+For a feature x and threshold t:
+
+$$
+z = \mathbb{1}(x \geq t)
+$$
+
+This representation simplifies the feature space into
+interpretable states such as:
+
+- Higher versus lower engagement.
+- Higher versus lower assessment participation.
+- Higher versus lower academic performance.
+
+Thresholds should be selected using training data only
+to avoid leaking information from evaluation data.
+
+PDP-derived associations should not be interpreted as
+causal effects without further evidence.
+
+---
+
+## Bernoulli Naive Bayes
+
+Bernoulli Naive Bayes is a probabilistic classification
+algorithm designed for binary-valued features.
+
+The model estimates the probability of a class given
+a collection of binary feature observations.
+
+$$
+P(y \mid x)
+\propto
+P(y)
+\prod_{j=1}^{d}
+P(x_j \mid y)
+$$
+
+The original case study applies Bernoulli Naive Bayes
+to the thresholded feature representation.
+
+This provides an interesting comparison between simplified,
+interpretable probabilistic models and more complex
+nonlinear machine learning architectures.
+
+---
+
+## Model Development
+
+Multiple machine learning algorithms are considered to
+investigate different approaches to classification.
+
+| Algorithm | Modeling Approach |
+| :--- | :--- |
+| Logistic Regression | Linear probabilistic classification |
+| Decision Tree | Rule-based classification |
+| Random Forest | Bagged decision trees |
+| XGBoost | Gradient-boosted decision trees |
+| Support Vector Machine | Maximum-margin classification |
+| Gaussian Naive Bayes | Probabilistic classification |
+| Bernoulli Naive Bayes | Binary-feature classification |
+| Artificial Neural Network | Nonlinear representation learning |
+
+Comparing different model families helps identify the
+trade-offs between interpretability, predictive capacity
+and computational complexity.
+
+---
+
+## Ensemble Learning
+
+Ensemble learning combines multiple estimators to produce
+a final prediction.
+
+The original case study explores three approaches.
+
+### Voting
+
+A voting ensemble combines the predictions of multiple
+classifiers using their class decisions or probabilities.
+
+### Bagging
+
+Bagging uses estimators trained on sampled subsets of the
+training data and aggregates their predictions.
+
+### Stacking
+
+Stacking uses the outputs of multiple base estimators as
+inputs to a second-level model.
+
+The original final approach uses Logistic Regression
+as the meta-model.
+
+```mermaid
+flowchart TD
+    A[Engineered Features] --> B[Decision Tree]
+    A --> C[Random Forest]
+    A --> D[XGBoost]
+    B --> E[Base Model Predictions]
+    C --> E
+    D --> E
+    E --> F[Logistic Regression Meta-Model]
+    F --> G[Final Completion Prediction]
+```
+
+This diagram illustrates the ensemble concept described
+for the project. The exact estimator configuration
+requires verification against the original notebook.
+
+A rigorous stacking implementation should generate
+out-of-fold predictions for meta-model training.
+
+---
+
+## Reported Model Performance
+
+The original project documentation reports:
+
+| Evaluation Metric | Reported Result |
+| :--- | ---: |
+| Final stacking classifier accuracy | ~96% |
+| F1 score | 0.95 |
+
+These are reference results from the original project
+and not independently reproduced benchmarks.
+
+### Accuracy
+
+$$
+Accuracy =
+\frac{TP+TN}{TP+TN+FP+FN}
+$$
+
+### Precision
+
+$$
+Precision = \frac{TP}{TP+FP}
+$$
+
+### Recall
+
+$$
+Recall = \frac{TP}{TP+FN}
+$$
+
+### F1 Score
+
+$$
+F_1 =
+2 \cdot
+\frac{Precision \cdot Recall}
+{Precision+Recall}
+$$
+
+For educational decision-making, accuracy alone may be
+insufficient.
+
+Recall, precision, calibration and subgroup-level performance
+are important when predictions are used to identify learners
+who may require additional support.
+
+---
+
+## Educational Insights
+
+The original analysis reports associations between
+course completion and the following learner attributes:
+
+| Attribute | Reported Observation |
+| :--- | :--- |
+| Engagement hours | Higher completion associated with engagement above 35 hours |
+| Content consumption | Relevant range reported between 7 and 10 units |
+| Assessment participation | Higher completion associated with more than 4 assessments |
+| Performance metric | Higher completion associated with performance above 75% |
+
+These observations are dataset-specific and should not
+be treated as universally valid intervention thresholds.
+
+The original analysis also reports that extended engagement
+does not always guarantee course completion.
+
+---
+
+## Practical Applications
+
+Potential applications of educational predictive analytics include:
+
+- Identifying learners who may benefit from additional support.
+- Monitoring engagement and learning progress.
+- Investigating factors associated with course withdrawal.
+- Designing personalized learning recommendations.
+- Evaluating student retention strategies.
+- Improving the timing of supportive interventions.
+
+Predictions should support educators and learners,
+rather than replace human judgment.
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Programming | Python |
+| Data Processing | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Statistical Analysis | ANOVA, Effect Size, Survival Analysis |
+| Machine Learning | Scikit-learn |
+| Gradient Boosting | XGBoost |
+| Explainability | Partial Dependence Plots |
+| Ensemble Learning | Voting, Stacking, Bagging |
+| Experimentation | Jupyter Notebook |
+| Version Control | Git |
+
+---
+
+## Repository Structure
+
+```text
+EdTech-Case-Study/
+│
+├── Jupyter_notebook_sub.ipynb
+│   └── Statistical analysis and ML experimentation
+│
+├── .gitignore
+└── README.md
+```
+
+The dataset is intentionally excluded pending confirmation
+of redistribution permissions.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3
+- pip
+- Git
+- Jupyter Notebook
+- Authorized access to the original dataset
+
+### 1. Download the repository
+
+```bash
+git clone https://github.com/Raja-bibla/-EdTech-Case-Study.git
+cd ./-EdTech-Case-Study
+```
+
+### 2. Create a virtual environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install the main libraries
+
+```bash
+python -m pip install numpy pandas matplotlib seaborn scikit-learn xgboost jupyter
+```
+
+Additional dependencies may be required by individual
+notebook cells.
+
+### 4. Prepare the dataset
+
+Obtain an authorized copy of the dataset and place it in
+the project directory as:
+
+```text
+vidya_vigyan_data.csv
+```
+
+Do not commit confidential or unauthorized datasets
+to a public repository.
+
+### 5. Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+Open:
+
+```text
+Jupyter_notebook_sub.ipynb
+```
+
+Review the dependencies and execute the appropriate cells.
+
+The environment and notebook execution have not been
+independently validated for this imported repository.
+
+---
+
+## Research Limitations
+
+- The reported benchmark requires independent reproduction.
+- Dataset-specific thresholds may not generalize across platforms.
+- Feature engineering and threshold selection must avoid
+  information leakage.
+- ProgressPercentage may introduce target leakage if measured
+  after or near the course completion outcome.
+- Model performance should be tested using appropriate
+  temporal or student-level splits.
+- Statistical associations do not establish causality.
+- Predictive accuracy does not guarantee fairness.
+- Production deployment requires ongoing monitoring and
+  appropriate privacy safeguards.
+
+---
+
+## Responsible AI in Education
+
+Educational machine learning systems may influence decisions
+that affect individual learners.
+
+A responsible implementation should prioritize:
+
+- Student privacy and data minimization.
+- Fairness across relevant learner groups.
+- Transparent and explainable predictions.
+- Appropriate human oversight.
+- Supportive rather than punitive interventions.
+- Independent evaluation of predictive performance.
+
+The system should be treated as a decision-support tool,
+not as an automatic judgment of a student's abilities
+or future potential.
+
+---
+
+## Future Roadmap
+
+- [ ] Independently reproduce the reported benchmarks.
+- [ ] Create a leakage-safe preprocessing pipeline.
+- [ ] Add stratified and temporal cross-validation.
+- [ ] Evaluate model calibration and Brier scores.
+- [ ] Introduce SHAP-based feature explanations.
+- [ ] Compare PDP thresholds with alternative methods.
+- [ ] Perform subgroup fairness analysis.
+- [ ] Add Precision-Recall and ROC curves.
+- [ ] Develop early-stage course dropout prediction.
+- [ ] Build an interactive analytics dashboard.
+- [ ] Create automated training and evaluation pipelines.
+- [ ] Introduce model drift monitoring.
+
+---
+
+## Original Project and Attribution
+
+This repository contains an imported implementation of the
+course completion prediction case study originally developed
+for Vista 2024 — Data Beyond Boundaries.
+
+Original project:
+
+[Analysing Course Completion for Vidya Vigyan](https://github.com/SKed72274/Analysing-Course-Completion-for-Vidya-Vigyan)
+
+Original experimental notebook:
+
+[Kaggle Notebook](https://www.kaggle.com/code/subhashreekedia/notebookc6cfa13a52)
+
+Credit for the original implementation, methodology and
+experimental results belongs to the original developers.
+
+Reuse and redistribution are subject to the original
+copyright holders' permissions and applicable dataset terms.
+
+---
+
+<div align="center">
+
+### Transforming Educational Data into Actionable Learning Insights
+
+**Machine Learning · Data Science · Explainable AI · Educational Analytics**
+
+</div>
