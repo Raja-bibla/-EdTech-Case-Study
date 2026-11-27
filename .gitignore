@@ -1,0 +1,8 @@
+.idea/
+.DS_Store
+__pycache__/
+.env
+.venv/
+.ipynb_checkpoints/
+*.pyc
+vidya_vigyan_data.csv
